@@ -65,6 +65,18 @@
             </div>
         </div>
 
+        @if (VsComputer)
+        {
+            <div class="panel p-5">
+                <p class="mb-3 text-xs font-medium uppercase tracking-wider text-slate-500">Stärke</p>
+                <div class="flex gap-2">
+                    <button @onclick="() => SetLevel(ComputerLevel.Easy)" disabled="@_thinking" class="@LevelClass(ComputerLevel.Easy)">Leicht</button>
+                    <button @onclick="() => SetLevel(ComputerLevel.Medium)" disabled="@_thinking" class="@LevelClass(ComputerLevel.Medium)">Mittel</button>
+                    <button @onclick="() => SetLevel(ComputerLevel.Hard)" disabled="@_thinking" class="@LevelClass(ComputerLevel.Hard)">Schwer</button>
+                </div>
+            </div>
+        }
+
         <CapturedPieces Label="Weiß hat geschlagen" Pieces="_game.GetCaptured(PieceColor.Black)" />
         <CapturedPieces Label="Schwarz hat geschlagen" Pieces="_game.GetCaptured(PieceColor.White)" />
 
@@ -130,7 +142,7 @@
     // Farbe des Menschen. null bedeutet: zwei Spieler am selben Bildschirm.
     private PieceColor? _humanColor;
     private bool _thinking;
-    private readonly ComputerPlayer _computer = new();
+    private IChessEngine _computer = EngineFactory.Create(ComputerLevel.Medium);
 
     private bool VsComputer => _humanColor is not null;
 
@@ -187,6 +199,21 @@
             StateHasChanged();
         }
     }
+
+    // Stärke des Computers. Sie gilt ab dem nächsten Zug des Computers, auch mitten in der Partie.
+    private ComputerLevel _level = ComputerLevel.Medium;
+
+    private void SetLevel(ComputerLevel level)
+    {
+        _level = level;
+        _computer = EngineFactory.Create(level);
+    }
+
+    private string LevelClass(ComputerLevel level) =>
+        "flex-1 rounded-lg border px-3 py-2 text-sm transition disabled:opacity-60 " +
+        (_level == level
+            ? "border-emerald-500/60 bg-emerald-500/10 text-white"
+            : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60");
 
     // Moduswechsel startet immer eine neue Partie. Spielt der Mensch Schwarz, wird das Brett
     // gedreht und der Computer macht den ersten Zug.
