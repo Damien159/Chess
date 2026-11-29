@@ -60,6 +60,42 @@ public class Game
             _ => "1/2-1/2"
         };
 
+    // Tiefe Kopie der Partie. Wird für die Computersuche gebraucht: Der Computer probiert Züge
+    // auf Kopien aus und lässt die echte Partie unverändert. Kopiert wird alles, was den weiteren
+    // Spielverlauf beeinflusst (Brett, Zugrecht, Rochaderechte, en passant, Zähler, Stellungsverlauf).
+    public Game Clone()
+    {
+        var copy = new Game();
+
+        for (var rank = 0; rank < 8; rank++)
+        {
+            for (var file = 0; file < 8; file++)
+            {
+                copy.Board.Set(new Square(rank, file), Board[rank, file]);
+            }
+        }
+
+        copy._enPassantTarget = _enPassantTarget;
+        copy._whiteKingSide = _whiteKingSide;
+        copy._whiteQueenSide = _whiteQueenSide;
+        copy._blackKingSide = _blackKingSide;
+        copy._blackQueenSide = _blackQueenSide;
+        copy._halfmoveClock = _halfmoveClock;
+        copy._resignedBy = _resignedBy;
+        copy.CurrentTurn = CurrentTurn;
+        copy.Status = Status;
+        copy.DrawOfferedBy = DrawOfferedBy;
+
+        copy._positionCounts.Clear();
+        foreach (var (key, count) in _positionCounts)
+        {
+            copy._positionCounts[key] = count;
+        }
+
+        copy._moves.AddRange(_moves);
+        return copy;
+    }
+
     public bool IsOwnPiece(Square square) =>
         Board[square] is { } piece && piece.Color == CurrentTurn;
 
