@@ -37,7 +37,7 @@ Eine Schachplattform im Browser, die ich Schritt für Schritt mit **Blazor (.NET
 - Der letzte Zug wird auf dem Brett hervorgehoben
 - Aufgeben (mit Nachfrage) und Remis anbieten / annehmen / ablehnen
 - Brett drehen und neue Partie starten
-- Spielmodus: zu zweit an einem Bildschirm oder gegen den Computer (er spielt zufällige legale Züge, ich wähle Weiß oder Schwarz)
+- Spielmodus: zu zweit an einem Bildschirm oder gegen den Computer (ich wähle Weiß oder Schwarz und die Stärke: Leicht, Mittel, Schwer)
 
 **Die Plattform**
 - Registrieren, Anmelden und Abmelden
@@ -128,6 +128,8 @@ Chess/
 │   ├── Game.cs            Spielzustand, legale Züge, Sonderzüge, Remisregeln, Notation
 │   ├── GameStatus.cs      Laufend, Schach, Matt, Patt, Remis-Arten, Aufgabe
 │   ├── ComputerPlayer.cs  Computergegner: wählt einen legalen Zug
+│   ├── MinimaxPlayer.cs   Computergegner mit Minimax, Alpha-Beta und Zeitlimit
+│   ├── Evaluator.cs       Stellungsbewertung (Material und Position)
 │   └── MoveRecord.cs      Ein gespielter Zug mit Notation
 ├── Data/                Alles rund um die Datenbank
 │   ├── ApplicationDbContext.cs
@@ -188,6 +190,9 @@ Ich habe Buttons, Navigation und Karten auf gemeinsame Klassen umgestellt und ei
 
 ### Schritt 10: Partie fortsetzen und letzten Zug markieren
 Eine unfertige Partie lässt sich aus „Meine Partien“ weiterspielen. Dafür baut `StoredGame.ToGame` die Partie aus den gespeicherten Zügen mit der echten Schachlogik wieder auf, genauso wie bei „Partie ansehen“. Damit eine fortgesetzte Partie gegen den Computer nicht plötzlich eine Zwei-Spieler-Partie wird, speichert die Datenbank jetzt auch die Farbe des Menschen (neue Spalte `HumanColor`, hinzugefügt per Migration). Nebenbei wird der letzte Zug auf dem Brett hervorgehoben, auch beim Durchklicken einer gespeicherten Partie.
+
+### Schritt 11: Computergegner mit Minimax
+Der Computer rechnet jetzt Züge voraus. `Game.Clone` erzeugt eine Kopie der Partie, auf der er Züge ausprobiert, ohne die echte zu verändern. `Evaluator` bewertet eine Stellung nach Material und ein paar einfachen Merkmalen (Springer und Läufer im Zentrum, vorgerückte Bauern). `MinimaxPlayer` spielt Zug und Gegenzug bis zu einer bestimmten Tiefe durch (Negamax) und wählt den Zug mit dem besten Ergebnis. Alpha-Beta-Pruning schneidet Varianten ab, die der Gegner nie zulassen würde, und eine Zeitgrenze mit schrittweise wachsender Suchtiefe sorgt dafür, dass der Computer nie lange hängt. Alle Computerspieler hängen hinter dem Interface `IChessEngine`, deshalb ließ sich die Spielen-Seite leicht umbauen: Die Stärke ist wählbar (Leicht = Zufall, Mittel, Schwer).
 
 ---
 
@@ -370,7 +375,7 @@ Während der Entwicklung kann `npm run css:watch` im Ordner `Chess` laufen, dami
 - [ ] 50-Züge-Regel und zu wenig Material
 
 **Bekannte Einschränkungen**
-- Der Computer spielt nur zufällige legale Züge und ist deshalb sehr schwach.
+- Der Computer rechnet nur wenige Züge voraus und bewertet einfach. Er spielt sinnvoll, aber kein starkes Schach.
 - Bei „Zwei Spieler“ sitzen beide am selben Bildschirm.
 - Die 50-Züge-Regel greift automatisch, im echten Schach muss man sie beantragen.
 - Keine Schachuhr.
@@ -379,7 +384,6 @@ Während der Entwicklung kann `npm run css:watch` im Ordner `Chess` laufen, dami
 
 ## Wie es weitergehen soll
 
-- **Computergegner mit Minimax:** Stellungen nach Materialwert bewerten, ein paar Züge vorausrechnen, Stärke wählbar
 - **Online-Partien** zwischen zwei angemeldeten Benutzern (SignalR), mit Einladung, Lobby und getrennten Buttons für Aufgeben und Remis
 - Schachuhr
 - Wertungen und Statistiken
