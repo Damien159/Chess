@@ -1,0 +1,40 @@
+﻿@using Chess.Data
+
+@* Zusammenfassung der Partien eines Benutzers. Siege und Niederlagen zählen nur gegen den Computer. *@
+<div class="panel mb-6 p-5">
+    <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500">Partien</dt>
+            <dd class="mt-1 text-2xl font-semibold text-white">@Stats.Total</dd>
+        </div>
+        <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500">Siege</dt>
+            <dd class="mt-1 text-2xl font-semibold text-emerald-400">@Stats.Wins</dd>
+        </div>
+        <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500">Niederlagen</dt>
+            <dd class="mt-1 text-2xl font-semibold text-red-400">@Stats.Losses</dd>
+        </div>
+        <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-500">Remis</dt>
+            <dd class="mt-1 text-2xl font-semibold text-slate-300">@Stats.Draws</dd>
+        </div>
+    </dl>
+
+    <p class="mt-4 text-sm text-slate-500">
+        Siegquote gegen den Computer: @(Stats.WinRatePercent is null ? "–" : $"{Stats.WinRatePercent} %")
+        &middot; Längste Siegesserie: @Stats.BestWinStreak
+    </p>
+
+    @if (Stats.TwoPlayer > 0 || Stats.Unfinished > 0)
+    {
+        <p class="mt-1 text-xs text-slate-600">
+            @Stats.TwoPlayer Partien zu zweit und @Stats.Unfinished unfertige Partien zählen nicht als Sieg oder Niederlage.
+        </p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public GameStats Stats { get; set; } = GameStats.Empty;
+}
