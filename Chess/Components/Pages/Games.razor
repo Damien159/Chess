@@ -29,6 +29,12 @@
     {
         <StatsPanel Stats="_stats" />
 
+        <div class="mb-4 flex gap-2 text-sm">
+            <a href="games" class="@FilterClass(GameFilterKind.All)">Alle</a>
+            <a href="games?filter=open" class="@FilterClass(GameFilterKind.Open)">Unfertig</a>
+            <a href="games?filter=finished" class="@FilterClass(GameFilterKind.Finished)">Beendet</a>
+        </div>
+
         <div class="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
             <table class="w-full text-sm">
                 <thead class="bg-slate-800 text-left text-slate-300">
@@ -42,7 +48,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var game in _games)
+                    @if (_visible.Count == 0)
+                    {
+                        <tr><td colspan="6" class="px-4 py-3 text-slate-500">Keine Partien in dieser Ansicht.</td></tr>
+                    }
+                    @foreach (var game in _visible)
                     {
                         <tr class="border-t border-slate-800">
                             <td class="px-4 py-2">@game.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
@@ -71,6 +81,7 @@
     private string? _userId;
     private List<GameSummary> _games = new();
     private GameStats _stats = GameStats.Empty;
+    private List<GameSummary> _visible = new();
 
     // Lädt nur die Partien des angemeldeten Benutzers.
     protected override async Task OnInitializedAsync()
@@ -82,6 +93,7 @@
         {
             _games = await Repository.GetUserGamesAsync(_userId);
             _stats = GameStatsCalculator.Calculate(_games);
+            _visible = GameFilter.Apply(_games, GameFilter.Parse(Filter));
         }
     }
 
@@ -102,6 +114,16 @@
         GameOutcome.Draw => "text-slate-300",
         _ => "text-slate-500"
     };
+
+    // Filter aus der Adresse, zum Beispiel games?filter=open
+    [Parameter, SupplyParameterFromQuery(Name = "filter")]
+    public string? Filter { get; set; }
+
+    private string FilterClass(GameFilterKind kind) =>
+        "rounded-lg border px-3 py-1.5 transition " +
+        (GameFilter.Parse(Filter) == kind
+            ? "border-emerald-500/60 bg-emerald-500/10 text-white"
+            : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700");
 
     // Übersetzt den in der Datenbank gespeicherten Status in deutschen Text.
     private static string StatusText(string status) => status switch
