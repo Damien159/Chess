@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Chess.Data;
 
-public record GameSummary(int Id, DateTime CreatedAt, string? Result, string Status, int MoveCount);
+public record GameSummary(int Id, DateTime CreatedAt, string? Result, string Status, int MoveCount, string? HumanColor = null);
 
 // Einzige Stelle, die Partien liest und schreibt. Für jeden Aufruf wird ein eigener Scope mit
 // eigenem DbContext erzeugt, weil Blazor-Komponenten lange leben und ein langlebiger
@@ -63,7 +63,7 @@ public class GameRepository(IServiceScopeFactory scopeFactory)
             .AsNoTracking()
             .Where(g => g.UserId == userId)
             .OrderByDescending(g => g.CreatedAt)
-            .Select(g => new GameSummary(g.Id, g.CreatedAt, g.Result, g.Status, g.Moves.Count))
+            .Select(g => new GameSummary(g.Id, g.CreatedAt, g.Result, g.Status, g.Moves.Count, g.HumanColor))
             .ToListAsync();
     }
 
