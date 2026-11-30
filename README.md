@@ -45,9 +45,10 @@ Eine Schachplattform im Browser, die ich Schritt für Schritt mit **Blazor (.NET
 - Seite **„Meine Partien“** mit Datum, Anzahl der Züge, Ergebnis und Ausgang
 - **Partie ansehen:** Ich kann mit Anfang / Zurück / Vor / Ende durch eine gespeicherte Partie gehen
 - **Partie fortsetzen:** Unfertige Partien lassen sich aus „Meine Partien“ weiterspielen, auch gegen den Computer
+- **Statistik:** Siege, Niederlagen und Remis gegen den Computer, Siegquote und längste Siegesserie; die Liste lässt sich nach unfertigen und beendeten Partien filtern
 
 **Qualitätssicherung**
-- Automatische Unit-Tests (xUnit) für Zugregeln, Sonderzüge, Spielende und den Computergegner, siehe [Tests](#tests)
+- Automatische Unit-Tests (xUnit) für Zugregeln, Sonderzüge, Spielende, Computergegner und Statistik, siehe [Tests](#tests)
 
 ---
 
@@ -135,6 +136,9 @@ Chess/
 │   ├── ApplicationDbContext.cs
 │   ├── GameEntities.cs    StoredGame und StoredMove (die Tabellen)
 │   ├── GameRepository.cs  Speichern und Laden von Partien
+│   ├── GameOutcome.cs     Ausgang einer Partie aus Sicht des Menschen
+│   ├── GameStats.cs       Statistik: Siege, Niederlagen, Remis, Siegquote, Siegesserie
+│   ├── GameFilter.cs      Filter für unfertige und beendete Partien
 │   └── Migrations/
 ├── Tests/               Unit-Tests (xUnit) für die Schachlogik
 │   ├── TestHelper.cs        Hilfsmethoden: Sq("e2") und Play(game, "e2-e4", ...)
@@ -194,6 +198,9 @@ Eine unfertige Partie lässt sich aus „Meine Partien“ weiterspielen. Dafür 
 ### Schritt 11: Computergegner mit Minimax
 Der Computer rechnet jetzt Züge voraus. `Game.Clone` erzeugt eine Kopie der Partie, auf der er Züge ausprobiert, ohne die echte zu verändern. `Evaluator` bewertet eine Stellung nach Material und ein paar einfachen Merkmalen (Springer und Läufer im Zentrum, vorgerückte Bauern). `MinimaxPlayer` spielt Zug und Gegenzug bis zu einer bestimmten Tiefe durch (Negamax) und wählt den Zug mit dem besten Ergebnis. Alpha-Beta-Pruning schneidet Varianten ab, die der Gegner nie zulassen würde, und eine Zeitgrenze mit schrittweise wachsender Suchtiefe sorgt dafür, dass der Computer nie lange hängt. Alle Computerspieler hängen hinter dem Interface `IChessEngine`, deshalb ließ sich die Spielen-Seite leicht umbauen: Die Stärke ist wählbar (Leicht = Zufall, Mittel, Schwer).
 
+### Schritt 12: Statistik und Filter
+In „Meine Partien“ steht jetzt eine Statistik. Damit Siege und Niederlagen etwas bedeuten, wird jede Partie aus Sicht des Menschen bewertet: `GameOutcomes.GetOutcome` macht aus dem Ergebnis und der gespeicherten Farbe (`HumanColor`) einen Sieg, eine Niederlage, ein Remis, eine unfertige Partie oder eine Partie zu zweit. Partien zu zweit zählen nicht als Sieg oder Niederlage, weil derselbe Mensch beide Seiten spielt. Das gilt auch für ältere Partien, die vor der Spalte `HumanColor` entstanden sind. `GameStatsCalculator` zählt daraus Siege, Niederlagen und Remis, berechnet die Siegquote und die längste Siegesserie (ein Remis beendet die Serie). Die Rechnung hängt nur an `GameSummary` und nicht an der Datenbank, deshalb ist sie ohne Datenbank testbar. Dazu kommen eine Spalte „Für mich“ und ein Filter (alle, unfertige, beendete Partien) über einen Parameter in der Adresse.
+
 ---
 
 ## Was war einfach, was war kompliziert?
@@ -225,7 +232,7 @@ Der Computer rechnet jetzt Züge voraus. `Game.Clone` erzeugt eine Kopie der Par
 ---
 ## Tests
  
-Weil die Schachlogik in `Models` weder Blazor noch die Datenbank kennt, kann ich sie ohne Browser automatisch testen. Dafür habe ich **14 Unit-Tests mit xUnit** geschrieben. Sie liegen im Ordner `Chess/Tests`.
+Weil die Schachlogik in `Models` weder Blazor noch die Datenbank kennt, kann ich sie ohne Browser automatisch testen. Dafür habe ich **91 Unit-Tests mit xUnit** geschrieben. Sie liegen im Ordner `Chess/Tests`.
  
 ### Wofür sind die Tests da?
 Schachregeln hängen stark zusammen. Ändere ich zum Beispiel etwas an der Schach-Prüfung, kann dadurch plötzlich die Rochade oder das Matt kaputtgehen, ohne dass ich es sofort merke. Die Tests prüfen das in wenigen Sekunden. Wenn alles grün ist, funktionieren die getesteten Regeln noch.
@@ -275,6 +282,19 @@ Intern ist das Brett eine Tabelle aus Zahlen (Reihe 0 ist oben die 8. Reihe). Da
 | | Partie vorbei | Ist die Partie zu Ende (Narrenmatt), gibt er keinen Zug zurück |
 | | Gleicher Startwert | Mit demselben Startwert für den Zufall wählt er denselben Zug |
 | | Computer gegen Computer | Zwei Zufallsspieler spielen bis zum Ende, jeder Zug muss von `TryMove` akzeptiert werden |
+| `ResignAndDrawTests` | Aufgeben und Remisangebote | Aufgeben beendet die Partie, ein Remisangebot lässt sich annehmen und ablehnen und verfällt, wenn der Gegner zieht |
+| `StalemateTests` | Patt | Sam Loyds Patt nach 10 Zügen wird als Patt erkannt |
+| `InsufficientMaterialTests` | Zu wenig Material | König und Läufer gegen König ist Remis, mit einem Turm nicht, gleichfarbige Läufer sind Remis |
+| `FiftyMoveRuleTests` | 50-Züge-Regel | Beim 100. ruhigen Halbzug ist Remis, ein Bauernzug setzt den Zähler zurück |
+| `NotationTests` | Notation | Schlagzüge, Figurbuchstaben und Mehrdeutigkeit (`Nbd2`, `R1a3`) |
+| `StoredGameTests` | Partie aus Zügen aufbauen | `ToGame` baut Stellung, Teilpartien, Umwandlung und Matt aus gespeicherten Zügen wieder auf |
+| `GameCloneTests` | Kopie der Partie | Die Kopie behält Rochaderechte, en passant und Wiederholungen, Züge auf der Kopie ändern das Original nicht |
+| `GetAllMovesTests` | Alle legalen Züge | 20 Züge in der Grundstellung, nur die Seite am Zug, bei Umwandlung nur die Dame |
+| `EvaluatorTests`, `EvaluatorPositionTests` | Stellungsbewertung | Material, Vorzeichen je nach Seite am Zug, Matt und Remis, Boni für Zentrum und Bauern |
+| `MinimaxPlayerTests` | Computergegner | Findet Matt in einem Zug, schlägt eine ungedeckte Dame, verändert die echte Partie nicht |
+| `EngineFactoryTests` | Stärkestufen | Leicht ist der Zufallsspieler, Mittel und Schwer nutzen Minimax |
+| `GameOutcomeTests`, `GameStatsTests`, `GameStatsRatesTests` | Statistik | Sieg, Niederlage und Remis aus Sicht des Menschen, Zählung, Siegquote, längste Siegesserie |
+| `GameFilterTests` | Filter | Unfertige und beendete Partien lassen sich trennen |
  
 ### Tests ausführen
 - **Visual Studio:** `Test` → `Test-Explorer` → „Alle Tests ausführen“. Grüne Häkchen bedeuten bestanden.
@@ -288,9 +308,6 @@ Danach habe ich die Änderungen mit `git restore` zurückgenommen und die Tests 
  
 ### Was die Tests nicht abdecken
 Die Tests sind Beispiele für die wichtigsten Regeln, keine vollständige Abdeckung. Nicht getestet sind zum Beispiel:
-- Patt, die 50-Züge-Regel und zu wenig Material
-- Die Notation bei Mehrdeutigkeit (`Nbd2`)
-- Das Aufgeben und Remis anbieten
 - Die Datenbank und die Oberfläche (Speichern, „Meine Partien“, „Partie ansehen“)
 ### Warum liegen die Tests im selben Projekt?
 Das Projekt ist klein, deshalb habe ich die Tests in den Ordner `Tests` gelegt. Üblich bei größeren Projekten ist ein eigenes Testprojekt (`Chess.Tests`), damit die Test-Pakete nicht in der fertigen App landen. Das ließe sich später leicht nachholen, weil die Tests nur die Klassen aus `Models` benutzen.
@@ -371,8 +388,8 @@ Während der Entwicklung kann `npm run css:watch` im Ordner `Chess` laufen, dami
 
 **Noch von mir zu bestätigen**
 - [ ] Computergegner von Hand ausprobiert
-- [ ] Die 4 Tests zum Computergegner laufen grün
-- [ ] 50-Züge-Regel und zu wenig Material
+- [x] Die Tests zum Computergegner laufen grün
+- [x] 50-Züge-Regel und zu wenig Material (Unit-Tests)
 
 **Bekannte Einschränkungen**
 - Der Computer rechnet nur wenige Züge voraus und bewertet einfach. Er spielt sinnvoll, aber kein starkes Schach.
@@ -386,7 +403,7 @@ Während der Entwicklung kann `npm run css:watch` im Ordner `Chess` laufen, dami
 
 - **Online-Partien** zwischen zwei angemeldeten Benutzern (SignalR), mit Einladung, Lobby und getrennten Buttons für Aufgeben und Remis
 - Schachuhr
-- Wertungen und Statistiken
+- Wertungen (Elo)
 - Mehr Tests: Patt, 50-Züge-Regel, zu wenig Material, Notation bei Mehrdeutigkeit
 - Tests in ein eigenes Projekt (`Chess.Tests`) auslagern
 
