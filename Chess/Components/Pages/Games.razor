@@ -36,6 +36,7 @@
                         <th class="px-4 py-2">Datum</th>
                         <th class="px-4 py-2">Züge</th>
                         <th class="px-4 py-2">Ergebnis</th>
+                        <th class="px-4 py-2">Für mich</th>
                         <th class="px-4 py-2">Ausgang</th>
                         <th class="px-4 py-2"></th>
                     </tr>
@@ -47,6 +48,9 @@
                             <td class="px-4 py-2">@game.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                             <td class="px-4 py-2">@((game.MoveCount + 1) / 2)</td>
                             <td class="px-4 py-2 font-mono">@(game.Result ?? "–")</td>
+                            <td class="px-4 py-2">
+                                <span class="@OutcomeClass(game)">@OutcomeText(game)</span>
+                            </td>
                             <td class="px-4 py-2">@StatusText(game.Status)</td>
                             <td class="px-4 py-2 text-right">
                                 <a href="games/@game.Id" class="text-emerald-400 hover:underline">Ansehen</a>
@@ -80,6 +84,24 @@
             _stats = GameStatsCalculator.Calculate(_games);
         }
     }
+
+    // Ausgang aus Sicht des Menschen. Partien zu zweit haben keine Sicht und zeigen einen Strich.
+    private static string OutcomeText(GameSummary game) => GameOutcomes.GetOutcome(game) switch
+    {
+        GameOutcome.Win => "Sieg",
+        GameOutcome.Loss => "Niederlage",
+        GameOutcome.Draw => "Remis",
+        GameOutcome.Unfinished => "offen",
+        _ => "–"
+    };
+
+    private static string OutcomeClass(GameSummary game) => GameOutcomes.GetOutcome(game) switch
+    {
+        GameOutcome.Win => "text-emerald-400",
+        GameOutcome.Loss => "text-red-400",
+        GameOutcome.Draw => "text-slate-300",
+        _ => "text-slate-500"
+    };
 
     // Übersetzt den in der Datenbank gespeicherten Status in deutschen Text.
     private static string StatusText(string status) => status switch
