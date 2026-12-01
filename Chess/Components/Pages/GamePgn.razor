@@ -1,0 +1,74 @@
+﻿@page "/games/{Id:int}/pgn"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+@using Chess.Data
+@inject AuthenticationStateProvider AuthStateProvider
+@inject GameRepository Repository
+@inject IJSRuntime JS
+
+<PageTitle>PGN</PageTitle>
+
+<div class="mx-auto max-w-3xl">
+    <h1>PGN-Export</h1>
+
+    @if (_pgn is null)
+    {
+        <p class="text-slate-400">Diese Partie wurde nicht gefunden.</p>
+        <a href="games" class="text-emerald-400 hover:underline">Zurück zu meinen Partien</a>
+    }
+    else
+    {
+        <p class="mb-3 text-sm text-slate-400">
+            Das PGN-Format lässt sich in fast jedem Schachprogramm importieren, zum Beispiel bei Lichess.
+        </p>
+
+        <textarea readonly rows="14" class="form-control font-mono text-sm">@_pgn</textarea>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+            <button @onclick="CopyAsync" class="btn btn-primary">@(_copied ? "Kopiert" : "Kopieren")</button>
+            <a href="@DownloadHref" download="@FileName" class="btn btn-secondary">Als Datei speichern</a>
+            <a href="games" class="btn btn-secondary">Zurück</a>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private string? _pgn;
+    private bool _copied;
+
+    // Nur der Besitzer kann die Partie laden, fremde Ids ergeben "nicht gefunden"
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = state.User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (userId is null)
+        {
+            return;
+        }
+
+        var stored = await Repository.GetGameAsync(Id, userId);
+        _pgn = stored?.ToPgn();
+    }
+
+    private string FileName => $"partie-{Id}.pgn";
+
+    private string DownloadHref => "data:text/plain;charset=utf-8," + Uri.EscapeDataString(_pgn ?? "");
+
+    private async Task CopyAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", _pgn);
+            _copied = true;
+        }
+        catch (JSException)
+        {
+            _copied = false; // zum Beispiel, wenn der Browser den Zugriff auf die Zwischenablage verweigert
+        }
+    }
+}
