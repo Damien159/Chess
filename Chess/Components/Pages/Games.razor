@@ -10,6 +10,10 @@
 
 <div class="mx-auto max-w-3xl">
     <h1 class="text-2xl font-bold">Meine Partien</h1>
+    <p class="mb-4 text-sm text-slate-400">
+        Eine Partie aus einer anderen Quelle?
+        <a href="games/import" class="text-emerald-400 hover:underline">PGN importieren</a>
+    </p>
 
     @if (_userId is null)
     {
@@ -64,6 +68,7 @@
                             <td class="px-4 py-2">@StatusText(game.Status)</td>
                             <td class="px-4 py-2 text-right">
                                 <a href="games/@game.Id" class="text-emerald-400 hover:underline">Ansehen</a>
+                                <a href="games/@game.Id/pgn" class="ml-4 text-slate-400 hover:text-slate-200 hover:underline">PGN</a>
                                 @if (game.Result is null)
                                 {
                                     <a href="play/@game.Id" class="ml-4 text-emerald-400 hover:underline">Fortsetzen</a>
