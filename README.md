@@ -46,6 +46,7 @@ Eine Schachplattform im Browser, die ich Schritt für Schritt mit **Blazor (.NET
 - **Partie ansehen:** Ich kann mit Anfang / Zurück / Vor / Ende durch eine gespeicherte Partie gehen
 - **Partie fortsetzen:** Unfertige Partien lassen sich aus „Meine Partien“ weiterspielen, auch gegen den Computer
 - **Statistik:** Siege, Niederlagen und Remis gegen den Computer, Siegquote und längste Siegesserie; die Liste lässt sich nach unfertigen und beendeten Partien filtern
+- **PGN:** Partien lassen sich als PGN kopieren oder speichern (zum Beispiel für Lichess) und aus PGN-Text importieren
 
 **Qualitätssicherung**
 - Automatische Unit-Tests (xUnit) für Zugregeln, Sonderzüge, Spielende, Computergegner und Statistik, siehe [Tests](#tests)
@@ -128,6 +129,10 @@ Chess/
 │   ├── AttackChecker.cs   Wird ein Feld angegriffen? (für Schach)
 │   ├── Game.cs            Spielzustand, legale Züge, Sonderzüge, Remisregeln, Notation
 │   ├── GameStatus.cs      Laufend, Schach, Matt, Patt, Remis-Arten, Aufgabe
+│   ├── PgnWriter.cs       Partie als PGN-Text schreiben
+│   ├── PgnTokenizer.cs    PGN-Text in Kopfzeilen, Züge und Ergebnis zerlegen
+│   ├── SanMatcher.cs      Notationstext (zum Beispiel Nf3) dem passenden legalen Zug zuordnen
+│   ├── PgnImporter.cs     Aus PGN-Text eine Partie aufbauen
 │   ├── ComputerPlayer.cs  Computergegner: wählt einen legalen Zug
 │   ├── MinimaxPlayer.cs   Computergegner mit Minimax, Alpha-Beta und Zeitlimit
 │   ├── Evaluator.cs       Stellungsbewertung (Material und Position)
@@ -201,6 +206,9 @@ Der Computer rechnet jetzt Züge voraus. `Game.Clone` erzeugt eine Kopie der Par
 ### Schritt 12: Statistik und Filter
 In „Meine Partien“ steht jetzt eine Statistik. Damit Siege und Niederlagen etwas bedeuten, wird jede Partie aus Sicht des Menschen bewertet: `GameOutcomes.GetOutcome` macht aus dem Ergebnis und der gespeicherten Farbe (`HumanColor`) einen Sieg, eine Niederlage, ein Remis, eine unfertige Partie oder eine Partie zu zweit. Partien zu zweit zählen nicht als Sieg oder Niederlage, weil derselbe Mensch beide Seiten spielt. Das gilt auch für ältere Partien, die vor der Spalte `HumanColor` entstanden sind. `GameStatsCalculator` zählt daraus Siege, Niederlagen und Remis, berechnet die Siegquote und die längste Siegesserie (ein Remis beendet die Serie). Die Rechnung hängt nur an `GameSummary` und nicht an der Datenbank, deshalb ist sie ohne Datenbank testbar. Dazu kommen eine Spalte „Für mich“ und ein Filter (alle, unfertige, beendete Partien) über einen Parameter in der Adresse.
 
+### Schritt 13: PGN-Export und -Import
+Partien lassen sich als PGN kopieren oder als Datei speichern, und PGN-Text lässt sich importieren. Der Export nutzt die Notation, die `Game` ohnehin schreibt, `PgnWriter` ergänzt Kopfzeilen und Zeilenumbruch. Das Ergebnis kommt aus der Datenbank, weil Aufgabe und Remis durch Einigung nicht in den Zügen stehen. Im Export stehen nur allgemeine Namen, keine E-Mail-Adressen. Der Import ist der schwierigere Teil: `PgnTokenizer` entfernt Kommentare, Varianten, Bewertungszeichen und Zugnummern. `SanMatcher` ordnet dann jeden Zugtext einem Zug zu. Dafür baue ich die Notationsregeln nicht noch einmal nach, sondern probiere die legalen Züge aus und nehme den, dessen Notation zum Text passt. Dadurch gelten für Import und Anzeige dieselben Regeln. Das Ergebnis am Ende des Texts wird zur Aufgabe oder zum vereinbarten Remis, wenn die Partie nicht ohnehin durch die Regeln endet.
+
 ---
 
 ## Was war einfach, was war kompliziert?
@@ -232,7 +240,7 @@ In „Meine Partien“ steht jetzt eine Statistik. Damit Siege und Niederlagen e
 ---
 ## Tests
  
-Weil die Schachlogik in `Models` weder Blazor noch die Datenbank kennt, kann ich sie ohne Browser automatisch testen. Dafür habe ich **91 Unit-Tests mit xUnit** geschrieben. Sie liegen im Ordner `Chess/Tests`.
+Weil die Schachlogik in `Models` weder Blazor noch die Datenbank kennt, kann ich sie ohne Browser automatisch testen. Dafür habe ich **147 Unit-Tests mit xUnit** geschrieben. Sie liegen im Ordner `Chess/Tests`.
  
 ### Wofür sind die Tests da?
 Schachregeln hängen stark zusammen. Ändere ich zum Beispiel etwas an der Schach-Prüfung, kann dadurch plötzlich die Rochade oder das Matt kaputtgehen, ohne dass ich es sofort merke. Die Tests prüfen das in wenigen Sekunden. Wenn alles grün ist, funktionieren die getesteten Regeln noch.
@@ -295,6 +303,10 @@ Intern ist das Brett eine Tabelle aus Zahlen (Reihe 0 ist oben die 8. Reihe). Da
 | `EngineFactoryTests` | Stärkestufen | Leicht ist der Zufallsspieler, Mittel und Schwer nutzen Minimax |
 | `GameOutcomeTests`, `GameStatsTests`, `GameStatsRatesTests` | Statistik | Sieg, Niederlage und Remis aus Sicht des Menschen, Zählung, Siegquote, längste Siegesserie |
 | `GameFilterTests` | Filter | Unfertige und beendete Partien lassen sich trennen |
+| `PgnMoveTextTests`, `PgnHeadersTests`, `StoredGamePgnTests` | PGN schreiben | Zugnummern, Zeilenumbruch, Kopfzeilen mit Maskierung, Ergebnis aus der Datenbank, keine E-Mail-Adresse im Export |
+| `PgnTokenizerTests` | PGN lesen | Kommentare, Varianten, Bewertungszeichen und Zugnummern werden entfernt, nur die erste Partie wird gelesen |
+| `SanMatcherTests` | Notation zu Zug | Findet den legalen Zug zu e4, Nf3, O-O, Nbd2, exd6 und a8=R |
+| `PgnImporterTests` | PGN importieren | Narrenmatt, Aufgabe und Remis aus dem Ergebnis, Fehlermeldung bei unmöglichen Zügen, Export und Import ergeben dieselbe Partie |
  
 ### Tests ausführen
 - **Visual Studio:** `Test` → `Test-Explorer` → „Alle Tests ausführen“. Grüne Häkchen bedeuten bestanden.
@@ -396,6 +408,7 @@ Während der Entwicklung kann `npm run css:watch` im Ordner `Chess` laufen, dami
 - Bei „Zwei Spieler“ sitzen beide am selben Bildschirm.
 - Die 50-Züge-Regel greift automatisch, im echten Schach muss man sie beantragen.
 - Keine Schachuhr.
+- PGN-Import: Es wird nur die erste Partie im Text gelesen. Partien mit eigener Ausgangsstellung (FEN) werden abgelehnt, Kommentare und Varianten ignoriert. Importierte Partien zählen in der Statistik wie Partien zu zweit.
 
 ---
 
