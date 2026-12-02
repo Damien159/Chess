@@ -130,3 +130,7 @@
     .row > [class*="col-"] > section > h2 { @apply mb-1; }
     .row > [class*="col-"] > section > hr { @apply mb-5; }
 }
+
+@layer components {
+    .nav-item-link.active { @apply bg-emerald-500/10 text-emerald-300; }
+}
