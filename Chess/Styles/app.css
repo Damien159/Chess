@@ -97,3 +97,10 @@
     .chess-square { container-type: inline-size; }
     .chess-piece { font-size: 68cqw; line-height: 1; }
 }
+
+@layer components {
+    .chess-square { transition: filter 0.12s ease; }
+    .chess-square:hover { filter: brightness(1.07); }
+    .chess-piece { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)); transition: transform 0.15s ease; }
+    .chess-square:hover .chess-piece { transform: scale(1.06); }
+}
