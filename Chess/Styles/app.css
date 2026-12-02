@@ -118,3 +118,9 @@
     main > * { animation: none; }
     .chess-square, .chess-piece { transition: none; }
 }
+
+@layer base {
+    html { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+    :focus-visible { outline: 2px solid rgb(16 185 129 / 0.7); outline-offset: 2px; }
+    input[type="checkbox"] { accent-color: #10b981; }
+}
