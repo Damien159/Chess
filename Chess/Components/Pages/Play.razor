@@ -19,7 +19,7 @@
         <ChessBoard @key="_game" Game="_game" Flipped="_flipped" OnMoved="HandleMoved" />
     </div>
 
-    <aside class="flex w-full max-w-xl flex-col gap-4 xl:w-[400px]">
+    <aside class="flex w-full max-w-xl flex-col gap-4 xl:sticky xl:top-24 xl:w-[400px]">
 
         <div class="panel p-5">
             <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Partie</p>
@@ -344,4 +344,5 @@
         _ => "text-yellow-400"
     };
 }
+
 
