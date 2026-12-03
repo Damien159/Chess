@@ -139,3 +139,18 @@
     .btn { @apply active:scale-[0.98]; }
     .btn:disabled { @apply cursor-not-allowed opacity-60; }
 }
+
+@layer base {
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            linear-gradient(rgb(148 163 184 / 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(148 163 184 / 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
+    }
+}
