@@ -160,3 +160,7 @@
     h1, h2, h3 { text-wrap: balance; }
     p { text-wrap: pretty; }
 }
+
+@layer components {
+    .panel { @apply transition duration-200 hover:border-slate-700 hover:bg-slate-900/80; }
+}
