@@ -185,3 +185,7 @@
     .form-control { @apply transition; }
     .form-control:focus { box-shadow: 0 0 0 3px rgb(16 185 129 / 0.15); }
 }
+
+@layer components {
+    .alert { border-left-width: 4px; }
+}
