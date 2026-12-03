@@ -164,3 +164,12 @@
 @layer components {
     .panel { @apply transition duration-200 hover:border-slate-700 hover:bg-slate-900/80; }
 }
+
+@layer components {
+    .accent-text {
+        background-image: linear-gradient(90deg, #34d399, #2dd4bf);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
