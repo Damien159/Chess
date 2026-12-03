@@ -154,3 +154,9 @@
         mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
     }
 }
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+}
