@@ -198,3 +198,14 @@
 @layer base {
     table, ol { font-variant-numeric: tabular-nums; }
 }
+
+@layer base {
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #f1f5f9;
+        caret-color: #f1f5f9;
+        box-shadow: 0 0 0 1000px #0f172a inset;
+        transition: background-color 9999s ease-out 0s;
+    }
+}
