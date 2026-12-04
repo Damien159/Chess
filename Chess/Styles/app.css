@@ -214,3 +214,8 @@
     .btn-primary { background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.10), transparent); }
     .btn-secondary { @apply hover:border-slate-600; }
 }
+
+@media (max-width: 640px) {
+    .nav-item-link { padding: 0.4rem 0.6rem; font-size: 0.8125rem; }
+    main { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+}
