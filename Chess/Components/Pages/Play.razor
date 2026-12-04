@@ -22,7 +22,7 @@
     <aside class="flex w-full max-w-xl flex-col gap-4 xl:sticky xl:top-24 xl:w-[400px]">
 
         <div class="panel p-5">
-            <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Partie</p>
+            <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 @(_thinking ? "animate-pulse" : "")"></span>Partie</p>
             <p class="@StatusClass mt-1 text-xl font-semibold">@StatusText</p>
 
             @if (_resumeFailed)
@@ -344,5 +344,6 @@
         _ => "text-yellow-400"
     };
 }
+
 
 
