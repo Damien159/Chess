@@ -231,3 +231,14 @@
     kbd { @apply rounded-md border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-200; }
     code { @apply rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-300; }
 }
+
+/* Überschreibt die gelbe Standard-Fehlerleiste aus dem Projekt-Template */
+html body #blazor-error-ui[data-nosnippet] {
+    background: #1e293b;
+    color: #fecaca;
+    color-scheme: dark;
+    border-top: 1px solid rgb(239 68 68 / 0.5);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.4);
+}
+html body #blazor-error-ui .reload { color: #34d399; }
+html body #blazor-error-ui .dismiss { cursor: pointer; }
