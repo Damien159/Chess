@@ -226,3 +226,8 @@
 @layer components {
     .chess-square { user-select: none; -webkit-tap-highlight-color: transparent; }
 }
+
+@layer base {
+    kbd { @apply rounded-md border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-200; }
+    code { @apply rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-emerald-300; }
+}
