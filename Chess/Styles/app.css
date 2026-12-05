@@ -261,3 +261,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     main a:not([class]) { text-underline-offset: 4px; }
 }
+
+@layer base {
+    [id] { scroll-margin-top: 5rem; }
+}
