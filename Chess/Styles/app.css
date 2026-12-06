@@ -265,3 +265,16 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     [id] { scroll-margin-top: 5rem; }
 }
+
+@layer components {
+    header.sticky::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgb(16 185 129 / 0.55), transparent);
+    }
+}
