@@ -8,7 +8,7 @@
     <AuthorizeView>
         <Authorized>
             <NavLink href="games" class="nav-item-link">Meine Partien</NavLink>
-            <NavLink href="Account/Manage" class="nav-item-link hidden sm:block">@context.User.Identity?.Name</NavLink>
+            <NavLink href="Account/Manage" class="nav-item-link hidden max-w-[12rem] truncate sm:block">@context.User.Identity?.Name</NavLink>
             <form action="Account/Logout" method="post" class="ml-1">
                 <AntiforgeryToken />
                 <input type="hidden" name="ReturnUrl" value="@_currentUrl" />
@@ -39,3 +39,4 @@
 
     public void Dispose() => NavigationManager.LocationChanged -= OnLocationChanged;
 }
+
