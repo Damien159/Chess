@@ -305,3 +305,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
     .form-floating > label { @apply transition-colors; }
     .form-floating:focus-within > label { @apply text-emerald-400; }
 }
+
+@layer components {
+    .panel { border-top-color: rgb(255 255 255 / 0.08); }
+}
