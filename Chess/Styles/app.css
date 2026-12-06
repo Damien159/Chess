@@ -309,3 +309,21 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer components {
     .panel { border-top-color: rgb(255 255 255 / 0.08); }
 }
+
+@layer components {
+    .hero-glow { position: relative; isolation: isolate; }
+    .hero-glow::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        z-index: -1;
+        width: 40rem;
+        max-width: 100%;
+        height: 20rem;
+        transform: translateX(-50%);
+        background: radial-gradient(closest-side, rgb(16 185 129 / 0.14), transparent);
+        filter: blur(20px);
+        pointer-events: none;
+    }
+}
