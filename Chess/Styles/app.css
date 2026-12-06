@@ -278,3 +278,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
         background: linear-gradient(90deg, transparent, rgb(16 185 129 / 0.55), transparent);
     }
 }
+
+@layer base {
+    body { letter-spacing: -0.011em; text-rendering: optimizeLegibility; }
+}
