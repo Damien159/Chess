@@ -347,3 +347,11 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     html[lang="de"] p { hyphens: auto; }
 }
+
+html body #components-reconnect-modal[data-nosnippet] {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.5);
+}
