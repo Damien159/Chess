@@ -335,3 +335,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     button:not(:disabled), [role="button"]:not(:disabled), summary { cursor: pointer; }
 }
+
+@layer base {
+    * { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+}
