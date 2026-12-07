@@ -339,3 +339,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     * { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
 }
+
+@layer base {
+    dialog::backdrop { background: rgb(2 6 23 / 0.75); backdrop-filter: blur(4px); }
+}
