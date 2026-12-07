@@ -343,3 +343,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer base {
     dialog::backdrop { background: rgb(2 6 23 / 0.75); backdrop-filter: blur(4px); }
 }
+
+@layer base {
+    html[lang="de"] p { hyphens: auto; }
+}
