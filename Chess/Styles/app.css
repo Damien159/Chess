@@ -331,3 +331,7 @@ html body #blazor-error-ui .dismiss { cursor: pointer; }
 @layer components {
     .pill { @apply rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1 text-sm text-slate-300; }
 }
+
+@layer base {
+    button:not(:disabled), [role="button"]:not(:disabled), summary { cursor: pointer; }
+}
