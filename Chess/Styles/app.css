@@ -365,3 +365,9 @@ html body #components-reconnect-modal[data-nosnippet] {
     .faq[open] > summary::after { content: "\2212"; }
     .faq > p { @apply px-5 pb-4 text-sm leading-relaxed text-slate-400; }
 }
+
+@layer components {
+    @media (max-width: 640px) {
+        .panel { padding: 1rem; }
+    }
+}
