@@ -17,7 +17,7 @@
 <div class="flex flex-col items-center gap-8 xl:flex-row xl:items-start xl:justify-center">
 
     @* Solange der Computer am Zug ist, sind Klicks auf das Brett gesperrt *@
-    <div class="board-size shrink-0 rounded-2xl bg-slate-900 p-2 shadow-2xl shadow-black/50 ring-1 ring-slate-800 sm:p-3 @(IsComputerTurn ? "pointer-events-none" : "")">
+    <div class="board-size shrink-0 rounded-2xl bg-slate-900 p-2 shadow-2xl shadow-black/50 ring-1 ring-slate-800 sm:p-3 @(IsComputerTurn ? "pointer-events-none" : "") transition-[filter] duration-500 @(_game.IsOver ? "saturate-50" : "")">
         <ChessBoard @key="_game" Game="_game" Flipped="_flipped" OnMoved="HandleMoved" />
     </div>
 
@@ -350,6 +350,7 @@
         _ => "text-yellow-400"
     };
 }
+
 
 
 
