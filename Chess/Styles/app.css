@@ -384,3 +384,8 @@ html body #components-reconnect-modal[data-nosnippet] {
     h1 { @apply sm:text-3xl; }
     h2 { @apply sm:text-2xl; }
 }
+
+@layer base {
+    hr { height: 1px; border: 0; background: linear-gradient(90deg, transparent, #334155, transparent); }
+    input, textarea { caret-color: #34d399; }
+}
