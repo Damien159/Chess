@@ -379,3 +379,8 @@ html body #components-reconnect-modal[data-nosnippet] {
         transition-timing-function: ease;
     }
 }
+
+@layer base {
+    h1 { @apply sm:text-3xl; }
+    h2 { @apply sm:text-2xl; }
+}
