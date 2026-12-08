@@ -393,3 +393,16 @@ html body #components-reconnect-modal[data-nosnippet] {
 @media (pointer: coarse) {
     .nav-item-link, .btn { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
+
+@keyframes faq-open {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+
+@layer components {
+    .faq[open] > p { animation: faq-open 0.25s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq[open] > p { animation: none; }
+}
