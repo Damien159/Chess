@@ -389,3 +389,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     hr { height: 1px; border: 0; background: linear-gradient(90deg, transparent, #334155, transparent); }
     input, textarea { caret-color: #34d399; }
 }
+
+@media (pointer: coarse) {
+    .nav-item-link, .btn { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
