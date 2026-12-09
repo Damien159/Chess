@@ -406,3 +406,7 @@ html body #components-reconnect-modal[data-nosnippet] {
 @media (prefers-reduced-motion: reduce) {
     .faq[open] > p { animation: none; }
 }
+
+@layer base {
+    body { font-feature-settings: "cv05", "ss01"; }
+}
