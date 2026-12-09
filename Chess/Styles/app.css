@@ -429,3 +429,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     tbody tr:nth-child(even) { background-color: rgb(15 23 42 / 0.35); }
     tbody tr:nth-child(even):hover { @apply bg-slate-900/60; }
 }
+
+@layer base {
+    option { @apply bg-slate-900 text-slate-100; }
+}
