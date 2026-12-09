@@ -420,3 +420,7 @@ html body #components-reconnect-modal[data-nosnippet] {
         opacity: 0.7;
     }
 }
+
+@layer components {
+    .panel:hover { box-shadow: 0 10px 30px -12px rgb(16 185 129 / 0.25); }
+}
