@@ -433,3 +433,16 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer base {
     option { @apply bg-slate-900 text-slate-100; }
 }
+
+@keyframes piece-pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+}
+
+@layer components {
+    .chess-piece { animation: piece-pop 0.25s ease-out backwards; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chess-piece { animation: none; }
+}
