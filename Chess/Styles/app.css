@@ -410,3 +410,13 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer base {
     body { font-feature-settings: "cv05", "ss01"; }
 }
+
+@layer base {
+    a[target="_blank"]::after {
+        content: "\2197";
+        display: inline-block;
+        margin-left: 0.25em;
+        font-size: 0.85em;
+        opacity: 0.7;
+    }
+}
