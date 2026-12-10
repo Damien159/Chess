@@ -451,3 +451,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     .board-theme-blue { --color-board-light: #dee3e6; --color-board-dark: #8ca2ad; }
     .board-theme-brown { --color-board-light: #f0d9b5; --color-board-dark: #b58863; }
 }
+
+@layer components {
+    .chess-square[class*="ring-emerald-400"] .chess-piece { transform: scale(1.12); }
+}
