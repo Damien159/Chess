@@ -88,6 +88,21 @@
         <CapturedPieces Label="Weiß hat geschlagen" Pieces="_game.GetCaptured(PieceColor.Black)" />
         <CapturedPieces Label="Schwarz hat geschlagen" Pieces="_game.GetCaptured(PieceColor.White)" />
 
+        <div class="panel flex items-center justify-between gap-3 p-4">
+            <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Brettfarbe</span>
+            <div class="flex gap-3">
+                <button type="button" @onclick='() => _boardTheme = "green"' aria-label="Gr&uuml;n" title="Gr&uuml;n"
+                        class="h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-slate-900 @(_boardTheme == "green" ? "ring-emerald-400" : "ring-transparent")"
+                        style="background:linear-gradient(135deg,#eeeed2 50%,#769656 50%)"></button>
+                <button type="button" @onclick='() => _boardTheme = "blue"' aria-label="Blau" title="Blau"
+                        class="h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-slate-900 @(_boardTheme == "blue" ? "ring-emerald-400" : "ring-transparent")"
+                        style="background:linear-gradient(135deg,#dee3e6 50%,#8ca2ad 50%)"></button>
+                <button type="button" @onclick='() => _boardTheme = "brown"' aria-label="Braun" title="Braun"
+                        class="h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-slate-900 @(_boardTheme == "brown" ? "ring-emerald-400" : "ring-transparent")"
+                        style="background:linear-gradient(135deg,#f0d9b5 50%,#b58863 50%)"></button>
+            </div>
+        </div>
+
         <MoveList Moves="_game.Moves" Result="_game.Result" />
 
         @if (!_game.IsOver && _game.DrawOfferedBy is { } offerer)
@@ -360,6 +375,7 @@
         _ => "text-yellow-400"
     };
 }
+
 
 
 
