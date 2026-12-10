@@ -446,3 +446,8 @@ html body #components-reconnect-modal[data-nosnippet] {
 @media (prefers-reduced-motion: reduce) {
     .chess-piece { animation: none; }
 }
+
+@layer components {
+    .board-theme-blue { --color-board-light: #dee3e6; --color-board-dark: #8ca2ad; }
+    .board-theme-brown { --color-board-light: #f0d9b5; --color-board-dark: #b58863; }
+}
