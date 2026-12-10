@@ -1,7 +1,7 @@
 ﻿@implements IDisposable
 @inject NavigationManager NavigationManager
 
-<nav class="flex flex-wrap items-center gap-1">
+<nav aria-label="Hauptnavigation" class="flex flex-wrap items-center gap-1">
     <NavLink href="" Match="NavLinkMatch.All" class="nav-item-link">Home</NavLink>
     <NavLink href="play" class="nav-item-link">Spielen</NavLink>
 
@@ -39,4 +39,5 @@
 
     public void Dispose() => NavigationManager.LocationChanged -= OnLocationChanged;
 }
+
 
