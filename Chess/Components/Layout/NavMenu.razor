@@ -4,6 +4,7 @@
 <nav aria-label="Hauptnavigation" class="flex flex-wrap items-center gap-1">
     <NavLink href="" Match="NavLinkMatch.All" class="nav-item-link">Home</NavLink>
     <NavLink href="play" class="nav-item-link">Spielen</NavLink>
+    <NavLink href="regeln" class="nav-item-link">Regeln</NavLink>
 
     <AuthorizeView>
         <Authorized>
@@ -39,5 +40,6 @@
 
     public void Dispose() => NavigationManager.LocationChanged -= OnLocationChanged;
 }
+
 
 
