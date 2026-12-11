@@ -470,3 +470,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     .chess-square:hover .chess-piece { transform: none; }
     .panel:hover { box-shadow: none; }
 }
+
+@layer base {
+    li::marker { color: #475569; }
+}
