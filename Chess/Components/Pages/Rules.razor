@@ -65,7 +65,59 @@
         </div>
     </div>
 
+    <h2 class="mt-14 mb-6 text-center text-2xl">Die Figuren</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9823;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">Bauer</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Zieht ein Feld vor, aus der Grundstellung auch zwei. Schl&auml;gt nur schr&auml;g nach vorn.</p>
+        </div>
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9822;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">Springer</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Springt in L-Form, zwei Felder in eine Richtung und eines quer dazu. Darf &uuml;ber Figuren springen.</p>
+        </div>
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9821;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">L&auml;ufer</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Zieht beliebig weit diagonal, bis eine Figur im Weg steht. Bleibt immer auf einer Feldfarbe.</p>
+        </div>
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9820;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">Turm</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Zieht beliebig weit gerade, vorw&auml;rts, r&uuml;ckw&auml;rts oder seitlich.</p>
+        </div>
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9819;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">Dame</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Die st&auml;rkste Figur. Zieht beliebig weit gerade und diagonal, also wie Turm und L&auml;ufer zusammen.</p>
+        </div>
+        <div class="panel">
+            <p aria-hidden="true" class="text-4xl text-slate-200">&#9818;&#xFE0E;</p>
+            <h3 class="mt-2 mb-1 text-base">K&ouml;nig</h3>
+            <p class="text-sm leading-relaxed text-slate-400">Zieht ein Feld in jede Richtung, aber nie auf ein bedrohtes Feld. Geht er verloren, ist die Partie vorbei.</p>
+        </div>
+    </div>
+
+    <h2 class="mt-14 mb-2 text-center text-2xl">Figurenwerte</h2>
+    <p class="mb-6 text-center text-sm text-slate-500">Als Faustregel beim Abtauschen. Der K&ouml;nig hat keinen Wert, er darf nie verloren gehen.</p>
+    <div class="panel overflow-x-auto">
+        <table>
+            <thead>
+                <tr><th>Figur</th><th>Wert</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Bauer</td><td>1</td></tr>
+                <tr><td>Springer</td><td>3</td></tr>
+                <tr><td>L&auml;ufer</td><td>3</td></tr>
+                <tr><td>Turm</td><td>5</td></tr>
+                <tr><td>Dame</td><td>9</td></tr>
+            </tbody>
+        </table>
+    </div>
+
     <div class="mt-10 text-center">
         <a href="play" class="btn btn-lg btn-primary">Jetzt spielen</a>
     </div>
 </section>
+
