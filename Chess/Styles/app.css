@@ -474,3 +474,9 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer base {
     li::marker { color: #475569; }
 }
+
+@layer components {
+    .checkbox { @apply mb-4; }
+    .checkbox label { @apply flex cursor-pointer items-center gap-2 text-sm text-slate-300; }
+    .form-check-input { @apply h-4 w-4 cursor-pointer; }
+}
