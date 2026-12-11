@@ -460,3 +460,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     .panel, .faq, .form-control, .btn-secondary { border-color: #94a3b8; }
     body::before { display: none; }
 }
+
+@layer components {
+    .chess-square:focus-visible { outline-offset: -4px; }
+}
