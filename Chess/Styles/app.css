@@ -464,3 +464,9 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer components {
     .chess-square:focus-visible { outline-offset: -4px; }
 }
+
+@media (hover: none) {
+    .chess-square:hover { filter: none; }
+    .chess-square:hover .chess-piece { transform: none; }
+    .panel:hover { box-shadow: none; }
+}
