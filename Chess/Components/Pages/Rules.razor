@@ -11,7 +11,14 @@
         </p>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-2">
+    <nav aria-label="Auf dieser Seite" class="mb-8 flex flex-wrap justify-center gap-2">
+        <a href="#sonderzuege" class="pill transition hover:border-emerald-500/40 hover:text-white">Sonderz&uuml;ge</a>
+        <a href="#notation" class="pill transition hover:border-emerald-500/40 hover:text-white">Notation</a>
+        <a href="#figuren" class="pill transition hover:border-emerald-500/40 hover:text-white">Figuren</a>
+        <a href="#werte" class="pill transition hover:border-emerald-500/40 hover:text-white">Figurenwerte</a>
+    </nav>
+
+    <div id="sonderzuege" class="grid gap-4 sm:grid-cols-2">
         <div class="panel">
             <h2 class="mb-2 text-lg">So ziehst du</h2>
             <p class="text-sm leading-relaxed text-slate-400">
@@ -113,7 +120,7 @@
         </div>
     </div>
 
-    <h2 class="mt-14 mb-2 text-center text-2xl">Figurenwerte</h2>
+    <h2 id="werte" class="mt-14 mb-2 text-center text-2xl">Figurenwerte</h2>
     <p class="mb-6 text-center text-sm text-slate-500">Als Faustregel beim Abtauschen. Der K&ouml;nig hat keinen Wert, er darf nie verloren gehen.</p>
     <div class="panel overflow-x-auto">
         <table>
@@ -134,5 +141,7 @@
         <a href="play" class="btn btn-lg btn-primary">Jetzt spielen</a>
     </div>
 </section>
+
+
 
 
