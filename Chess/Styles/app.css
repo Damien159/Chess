@@ -498,3 +498,8 @@ html body #components-reconnect-modal[data-nosnippet] {
 @media (prefers-reduced-motion: reduce) {
     h2:target, h3:target { animation: none; }
 }
+
+@layer components {
+    .faq > summary { border-radius: 0.75rem; }
+    .faq > summary:focus-visible { outline-offset: -2px; }
+}
