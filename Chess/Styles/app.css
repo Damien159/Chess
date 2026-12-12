@@ -503,3 +503,16 @@ html body #components-reconnect-modal[data-nosnippet] {
     .faq > summary { border-radius: 0.75rem; }
     .faq > summary:focus-visible { outline-offset: -2px; }
 }
+
+@keyframes board-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@layer components {
+    .board-float { animation: board-float 6s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .board-float { animation: none; }
+}
