@@ -560,3 +560,9 @@ html body #components-reconnect-modal[data-nosnippet] {
     header.sticky { background-color: #020617; -webkit-backdrop-filter: none; backdrop-filter: none; }
     .panel { background-color: #0f172a; }
 }
+
+@media print {
+    .panel, .faq, details { break-inside: avoid; }
+    .board-float { animation: none; }
+    main { padding: 0; }
+}
