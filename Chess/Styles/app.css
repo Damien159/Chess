@@ -542,3 +542,7 @@ html body #components-reconnect-modal[data-nosnippet] {
     .badge { @apply rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-400; }
     .badge-accent { @apply bg-emerald-500/10 text-emerald-300; }
 }
+
+@layer components {
+    .icon-tile { @apply flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20; }
+}
