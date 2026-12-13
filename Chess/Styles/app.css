@@ -555,3 +555,8 @@ html body #components-reconnect-modal[data-nosnippet] {
     .btn, .panel, .faq, .pill, .badge, .nav-item-link.active { border: 1px solid CanvasText; }
     .chess-square[class*="ring-emerald-400"] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+
+@media (prefers-reduced-transparency: reduce) {
+    header.sticky { background-color: #020617; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .panel { background-color: #0f172a; }
+}
