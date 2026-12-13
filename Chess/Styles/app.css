@@ -546,3 +546,7 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer components {
     .icon-tile { @apply flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20; }
 }
+
+@layer components {
+    .step-number { @apply flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-sm font-semibold text-emerald-300 ring-1 ring-emerald-500/30; }
+}
