@@ -516,3 +516,12 @@ html body #components-reconnect-modal[data-nosnippet] {
 @media (prefers-reduced-motion: reduce) {
     .board-float { animation: none; }
 }
+
+/* Inter wird lokal ausgeliefert, damit keine Daten an Google gehen */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
