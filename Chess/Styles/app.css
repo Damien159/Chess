@@ -537,3 +537,8 @@ html body #components-reconnect-modal[data-nosnippet] {
 @layer components {
     .eyebrow { @apply text-xs font-medium uppercase tracking-wider text-slate-500; }
 }
+
+@layer components {
+    .badge { @apply rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-400; }
+    .badge-accent { @apply bg-emerald-500/10 text-emerald-300; }
+}
