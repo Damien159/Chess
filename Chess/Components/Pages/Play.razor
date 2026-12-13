@@ -24,7 +24,7 @@
     <aside class="flex w-full max-w-xl flex-col gap-4 xl:sticky xl:top-24 xl:w-[400px]">
 
         <div class="panel p-5">
-            <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-500"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 @(_thinking ? "animate-pulse" : "")"></span>Partie</p>
+            <p class="flex items-center gap-2 eyebrow"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400 @(_thinking ? "animate-pulse" : "")"></span>Partie</p>
             <p aria-live="polite" class="@StatusClass @(_thinking ? "animate-pulse motion-reduce:animate-none" : "") mt-1 flex items-center gap-3 text-xl font-semibold">
                 @if (!_game.IsOver)
                 {
@@ -56,7 +56,7 @@
         </div>
 
         <div class="panel p-5">
-            <p class="mb-3 text-xs font-medium uppercase tracking-wider text-slate-500">Spielmodus</p>
+            <p class="mb-3 eyebrow">Spielmodus</p>
             <div class="flex flex-col gap-2">
                 <button @onclick="() => SetModeAsync(null)" disabled="@_thinking" class="@ModeClass(null)">
                     <span class="font-medium">Zwei Spieler</span>
@@ -76,7 +76,7 @@
         @if (VsComputer)
         {
             <div class="panel p-5">
-                <p class="mb-3 text-xs font-medium uppercase tracking-wider text-slate-500">Stärke</p>
+                <p class="mb-3 eyebrow">Stärke</p>
                 <div class="flex gap-2">
                     <button @onclick="() => SetLevel(ComputerLevel.Easy)" disabled="@_thinking" class="@LevelClass(ComputerLevel.Easy)">Leicht</button>
                     <button @onclick="() => SetLevel(ComputerLevel.Medium)" disabled="@_thinking" class="@LevelClass(ComputerLevel.Medium)">Mittel</button>
@@ -89,7 +89,7 @@
         <CapturedPieces Label="Schwarz hat geschlagen" Pieces="_game.GetCaptured(PieceColor.White)" />
 
         <div class="panel flex items-center justify-between gap-3 p-4">
-            <span class="text-xs font-medium uppercase tracking-wider text-slate-500">Brettfarbe</span>
+            <span class="eyebrow">Brettfarbe</span>
             <div class="flex gap-3">
                 <button type="button" @onclick='() => _boardTheme = "green"' aria-label="Gr&uuml;n" title="Gr&uuml;n"
                         class="h-7 w-7 rounded-full ring-2 ring-offset-2 ring-offset-slate-900 @(_boardTheme == "green" ? "ring-emerald-400" : "ring-transparent")"
@@ -377,6 +377,7 @@
         _ => "text-yellow-400"
     };
 }
+
 
 
 
